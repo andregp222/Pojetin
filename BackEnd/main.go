@@ -9,10 +9,6 @@ import (
 
 const port = ":8080"
 
-var running = true
-
-var conns []net.Conn
-
 func main() {
 	listener, err := net.Listen("tcp", port)
 	if err != nil {
@@ -28,7 +24,7 @@ func mainLoop(listener net.Listener) {
 	for {
 		conn, err := listener.Accept()
 		if err != nil {
-			log.Printf("Error accepting connection: %s", err)
+			println("Error accepting connection: ", err)
 			continue
 		}
 
@@ -39,7 +35,7 @@ func mainLoop(listener net.Listener) {
 func handleConnections(conn net.Conn) {
 	defer conn.Close()
 
-	println("Accepted connection from %s\n", conn.RemoteAddr())
+	println("Accepted connection from ", conn.RemoteAddr())
 
 	buf := make([]byte, 1024)
 	n, err := conn.Read(buf)
@@ -55,12 +51,12 @@ func handleConnections(conn net.Conn) {
 		_, err := conn.Write([]byte("vai toma no cu carai"))
 
 		if err != nil {
-			log.Printf("Error sending response: %v", err)
+			println("Error sending response: ", err)
 			return
 		}
 		println("sent response")
 	}
-	fmt.Printf("Received message: %s\n", msg)
+	println("Received message: ", msg)
 
-	println("Connection from %s closed\n", conn.RemoteAddr())
+	println("Connection from ", conn.RemoteAddr(), "closed")
 }

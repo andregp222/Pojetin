@@ -32,8 +32,12 @@ func main() {
 func recieve(conn net.Conn) {
 	defer conn.Close()
 
-	var rec []byte
-	conn.Read(rec)
-	println("recieved back: ", string(rec))
+	buf := make([]byte, 1024)
+	n, err := conn.Read(buf)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	println("recieved back: ", string(buf[:n]))
 
 }

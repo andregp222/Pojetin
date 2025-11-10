@@ -1,0 +1,8 @@
+deadline := time.Now().Add(3 * time.Second)
+		conn.SetWriteDeadline(deadline)
+		_, err := conn.Write([]byte("vai toma no cu carai"))
+
+		if err != nil {
+			println("Error sending response: ", err)
+			return
+		}

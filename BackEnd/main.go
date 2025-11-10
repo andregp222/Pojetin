@@ -4,10 +4,15 @@ import (
 	"fmt"
 	"log"
 	"net"
-	"time"
 )
 
 const port = ":8080"
+
+type msg struct {
+	text string
+}
+
+var unhandledMsgs []msg
 
 func main() {
 	listener, err := net.Listen("tcp", port)
@@ -29,6 +34,7 @@ func mainLoop(listener net.Listener) {
 		}
 
 		go handleConnections(conn)
+		go handleMsgs
 	}
 }
 
@@ -43,20 +49,18 @@ func handleConnections(conn net.Conn) {
 		fmt.Println(err)
 		return
 	}
-	msg := string(buf[:n])
-	switch msg {
-	case "oi":
-		deadline := time.Now().Add(1 * time.Second)
-		conn.SetWriteDeadline(deadline)
-		_, err := conn.Write([]byte("vai toma no cu carai"))
-
-		if err != nil {
-			println("Error sending response: ", err)
-			return
-		}
-		println("sent response")
-	}
-	println("Received message: ", msg)
+	m := string(buf[:n])
+	unhandledMsgs = append(unhandledMsgs, msg{text: m})
+	println("Received message: ", m)
 
 	println("Connection from ", conn.RemoteAddr(), "closed")
+	println(len(unhandledMsgs))
+}
+
+func HandleMsgs(){
+	//processos de handling de data
+}
+
+func ParseMsg(msg string) {
+
 }
